@@ -7,6 +7,10 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:9.3.0'
+        // :safetyplan2 (AGP 9 built-in Kotlin; this pins the Kotlin version)
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0'
+        classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.0'
+        classpath 'org.jetbrains.kotlin:kotlin-serialization:2.4.0'
     }
 }
 

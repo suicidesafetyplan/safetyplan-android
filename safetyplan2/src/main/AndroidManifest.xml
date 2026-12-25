@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only for the public hotline file (core/crisis/CrisisUpdater). Calls and texts open the phone's own apps,
+         and the contact picker gives access to the one contact chosen, so nothing else is needed. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <!-- What the app opens in other apps, so it can tell when there is none (a tablet that can't call). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+    </queries>
+
+    <application
+        android:name="com.moodtools.safetyplan.SafetyPlanApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/common_appName"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SafetyPlan">
+
+        <!-- The one activity. Launches from the home screen arrive through the alias below. Compose handles a turned
+             phone, a folded one and a keyboard being plugged in, so none of them interrupts someone typing. -->
+        <activity
+            android:name="com.moodtools.safetyplan.MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 1.x's launcher activity, kept by name so the icons people already have on their home screens keep
+             working after the update. Never rename or remove it. -->
+        <activity-alias
+            android:name="com.moodtools.crisis.app.MainActivity"
+            android:exported="true"
+            android:label="@string/common_iconName"
+            android:targetActivity="com.moodtools.safetyplan.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <!-- Opening a .safetyplan file from a mail or files app offers to import it. Other apps give such a file no
+             type of its own (application/octet-stream) and hide its name, so this can't be narrower: any other file
+             is refused with a message. Only content: links are read. -->
+        <activity-alias
+            android:name="com.moodtools.safetyplan.OpenPlanFile"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/common_appName"
+            android:targetActivity="com.moodtools.safetyplan.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-safetyplan" />
+            </intent-filter>
+        </activity-alias>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
+    </application>
+</manifest>

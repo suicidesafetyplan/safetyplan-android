@@ -1,1 +1,2 @@
-include ':app'
+// Safety Plan 2.0 (Kotlin, Compose). Ships as com.moodtools.crisis.app; see docs/ARCHITECTURE.md.
+include ':safetyplan2'

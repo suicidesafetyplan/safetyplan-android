@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#0F1215</color>
+    <!-- The shortcuts' icons. -->
+    <color name="shortcut_background">#1A2A3B</color>
+    <color name="shortcut_icon">#9ACBFF</color>
+</resources>

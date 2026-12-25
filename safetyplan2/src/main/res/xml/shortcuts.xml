@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a long press of the app's icon. Discreet names, and they only open the app. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="plan"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_plan"
+        android:shortcutShortLabel="@string/shortcut_plan"
+        android:shortcutLongLabel="@string/shortcut_plan">
+        <intent
+            android:action="com.moodtools.safetyplan.OPEN_PLAN"
+            android:targetClass="com.moodtools.safetyplan.MainActivity"
+            android:targetPackage="com.moodtools.crisis.app" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="crisis"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_crisis"
+        android:shortcutShortLabel="@string/shortcut_crisis"
+        android:shortcutLongLabel="@string/shortcut_crisis">
+        <intent
+            android:action="com.moodtools.safetyplan.OPEN_CRISIS"
+            android:targetClass="com.moodtools.safetyplan.MainActivity"
+            android:targetPackage="com.moodtools.crisis.app" />
+    </shortcut>
+</shortcuts>
